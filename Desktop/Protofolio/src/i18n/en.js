@@ -65,17 +65,26 @@ const en = {
     source: 'Source code',
     demo: 'Live demo',
     kinds: { web: 'Web', ml: 'Machine Learning' },
+    imageAlts: {
+      nadara: 'Dermatology consultation at the Nadara clinic',
+      nextu: 'NextU task dashboard showing daily progress',
+      currency: 'Currency Converter interface with current exchange rates',
+      aeris: 'AERIS Weather forecast dashboard',
+      itqan: 'Itqan Quran circle management dashboard',
+      dermaflow: 'DermaFlow skincare retail dashboard with sales and inventory overview',
+    },
     items: {
-      calculator:
-        'An interactive web calculator — easy to use, fast and intuitive, and it runs smoothly on every device thanks to its responsive design.',
-      bistro:
-        'A complete restaurant website designed to give visitors an engaging, easy-to-use digital experience.',
-      smartHaven:
-        'A smart e-commerce marketplace combining a seamless shopping experience with a modern interface that makes it easy to browse products and interact with the store.',
-      beauty:
-        'A simple, responsive website for a cosmetics store, designed to deliver a smooth and attractive user experience.',
-      personality:
-        'A data analysis project using machine learning to predict spending, forecast customer responses to marketing campaigns, and segment customers into homogeneous groups.',
+      nadara:
+        'A digital dermatology clinic for online appointments, payment receipt submission, and remote doctor consultations.',
+      nextu:
+        'A personal productivity app for planning daily tasks, tracking progress, and comparing weekly results and personal bests.',
+      currency:
+        'A currency converter for USD, EUR, and ILS with live exchange rates.',
+      aeris: 'A bilingual weather app with current conditions and a five-day forecast.',
+      itqan:
+        'A Quran-circle management app for teachers to manage students, attendance, and exams.',
+      dermaflow:
+        'A skincare retail workspace for managing sales, products, batch inventory, orders, and customer records.',
     },
   },
   contact: {

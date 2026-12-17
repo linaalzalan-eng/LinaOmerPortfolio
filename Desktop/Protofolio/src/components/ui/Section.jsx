@@ -23,10 +23,12 @@ export function SectionHeading({ index, eyebrow, title, className = '' }) {
   )
 }
 
-export function Section({ id, className = '', children }) {
+export function Section({ id, className = '', children, wide = false }) {
+  const sectionContainer = wide ? container.replace('max-w-6xl', 'max-w-screen-2xl') : container
+
   return (
     <section id={id} className={`py-20 sm:py-24 lg:py-32 ${className}`}>
-      <div className={container}>{children}</div>
+      <div className={sectionContainer}>{children}</div>
     </section>
   )
 }

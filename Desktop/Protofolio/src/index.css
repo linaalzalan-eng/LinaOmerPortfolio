@@ -3,7 +3,7 @@
 @custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
 
 /* ============================================================
-   Design tokens — Terracotta & Sage
+   Design tokens — Forest & Sage
    ============================================================ */
 :root {
   --bg: #f7f4ee;
@@ -11,13 +11,13 @@
   --surface-2: #efeae1;
   --ink: #1a1714;
   --muted: #5e574f;
-  --line: #e3dccf;
-  --primary: #b4472a;
-  --primary-hover: #9c3b21;
+  --line: #d5dfd7;
+  --primary: #355e4b;
+  --primary-hover: #2c4e3d;
   --on-primary: #ffffff;
-  --primary-soft: #f4e2da;
-  --accent: #4e6e5d;
-  --accent-soft: #dfe8e1;
+  --primary-soft: #e4ece5;
+  --accent: #718a72;
+  --accent-soft: #e8eee8;
   --grid-dot: rgb(26 23 20 / 0.07);
 
   --display-face: "Instrument Serif", ui-serif, Georgia, serif;
@@ -30,13 +30,13 @@
   --surface-2: #1e1f23;
   --ink: #ede8e0;
   --muted: #a39d94;
-  --line: #2a2b30;
-  --primary: #e2795c;
-  --primary-hover: #eb8f75;
-  --on-primary: #1a0f0b;
-  --primary-soft: #2c1c17;
-  --accent: #93b5a1;
-  --accent-soft: #19231f;
+  --line: #34423a;
+  --primary: #8fb49a;
+  --primary-hover: #a3c4aa;
+  --on-primary: #111713;
+  --primary-soft: #1b2a20;
+  --accent: #9bb79e;
+  --accent-soft: #1b2920;
   --grid-dot: rgb(237 232 224 / 0.06);
 }
 
@@ -120,12 +120,21 @@
 /* ============================================================
    Motion
    ============================================================ */
+#root {
+  animation: page-fade-in 0.55s var(--ease-out-soft) both;
+}
+
+@keyframes page-fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
 /* Uses an animation (not a transition) so it never clashes with hover transitions */
 .reveal {
   opacity: 0;
 }
 .reveal.is-visible {
-  animation: rise 0.75s var(--ease-out-soft) both;
+  animation: rise 0.65s var(--ease-out-soft) both;
   animation-delay: var(--delay, 0ms);
 }
 
@@ -134,7 +143,7 @@
   to { opacity: 1; transform: none; }
 }
 .animate-rise {
-  animation: rise 0.8s var(--ease-out-soft) both;
+  animation: rise 0.65s var(--ease-out-soft) both;
   animation-delay: var(--delay, 0ms);
 }
 
@@ -143,6 +152,14 @@
 }
 .animate-spin-slow {
   animation: spin-slow 28s linear infinite;
+}
+
+@keyframes profile-arch-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+.profile-arch-float {
+  animation: profile-arch-float 6s ease-in-out infinite;
 }
 
 @media (prefers-reduced-motion: reduce) {

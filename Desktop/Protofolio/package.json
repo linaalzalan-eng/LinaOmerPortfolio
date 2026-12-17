@@ -7,6 +7,7 @@
     "dev": "vite",
     "build": "vite build",
     "lint": "eslint .",
+    "test": "node --test src/data/*.test.js",
     "preview": "vite preview"
   },
   "dependencies": {
@@ -21,8 +22,10 @@
     "eslint": "^10.13.0",
     "eslint-plugin-react-hooks": "^7.1.1",
     "eslint-plugin-react-refresh": "^0.5.7",
+    "gh-pages": "^6.3.0",
     "globals": "^17.13.0",
     "tailwindcss": "^4.3.3",
     "vite": "^8.3.4"
+   
   }
 }

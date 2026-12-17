@@ -1,4 +1,4 @@
-import { ArrowRight, CodeXml } from 'lucide-react'
+import { ArrowRight } from 'lucide-react'
 import { useLanguage } from '../i18n/LanguageContext'
 import { SOCIALS } from '../data/content'
 import Button from './ui/Button'
@@ -7,36 +7,18 @@ import { container } from './ui/Section'
 
 const heroSocials = SOCIALS.filter((s) => s.icon === 'github' || s.icon === 'linkedin')
 
-function OrbitBadge({ text }) {
-  return (
-    <div className="absolute -bottom-6 -start-2 grid size-32 place-items-center rounded-full border border-line bg-surface shadow-xl shadow-ink/5 sm:-start-6 sm:size-36">
-      <svg viewBox="0 0 200 200" className="absolute inset-0 size-full animate-spin-slow text-ink" aria-hidden="true">
-        <defs>
-          <path id="orbit" d="M100,100 m-74,0 a74,74 0 1,1 148,0 a74,74 0 1,1 -148,0" />
-        </defs>
-        <text className="fill-current text-[15.5px] font-medium tracking-[0.18em]" direction="ltr">
-          <textPath href="#orbit">{text}</textPath>
-        </text>
-      </svg>
-      <span className="grid size-12 place-items-center rounded-full bg-primary text-on-primary">
-        <CodeXml className="size-5" aria-hidden="true" />
-      </span>
-    </div>
-  )
-}
-
 export default function Hero() {
   const { t } = useLanguage()
   const h = t.hero
 
   return (
-    <section id="hero" className="relative isolate overflow-hidden pt-28 pb-20 sm:pt-32 lg:flex lg:min-h-svh lg:items-center lg:pt-24 lg:pb-16">
+    <section id="hero" className="relative isolate pt-28 pb-20 sm:pt-32 lg:flex lg:min-h-svh lg:items-center lg:pt-24 lg:pb-16">
       <div
         aria-hidden="true"
         className="bg-dots absolute inset-0 -z-10 [mask-image:radial-gradient(ellipse_70%_60%_at_50%_40%,black,transparent)]"
       />
 
-      <div className={`${container} grid items-center gap-16 lg:grid-cols-12 lg:gap-10`}>
+      <div className={`${container} grid items-center gap-12 lg:grid-cols-12 lg:gap-8`}>
         <div className="lg:col-span-7">
           <p className="animate-rise inline-flex items-center gap-2 rounded-full border border-line bg-surface/70 px-3.5 py-1.5 text-xs font-medium text-muted">
             <span className="relative flex size-2">
@@ -89,23 +71,23 @@ export default function Hero() {
         </div>
 
         <div className="animate-rise [--delay:200ms] lg:col-span-5">
-          <div className="relative mx-auto w-full max-w-[19rem] sm:max-w-sm lg:ms-auto lg:me-0">
+          <div data-profile-frame className="group relative mx-auto h-[378px] w-[225px] overflow-visible md:w-[270px] lg:ms-auto lg:me-0 lg:w-[315px]">
             <div
               aria-hidden="true"
-              className="absolute inset-0 translate-x-4 translate-y-4 rounded-t-full rounded-b-[2rem] border border-primary/50 rtl:-translate-x-4"
+              className="absolute inset-0 translate-x-4 translate-y-4 rounded-[162px_162px_21.6px_21.6px] border border-primary/45"
             />
-            <div className="relative aspect-[3/4] overflow-hidden rounded-t-full rounded-b-[2rem] bg-surface-2">
+            <div className="relative z-10 h-full w-full overflow-hidden rounded-[162px_162px_21.6px_21.6px] shadow-lg shadow-ink/10">
               <img
-                src="/photo_2026-10-14_13-10-06.jpg"
+                data-profile-image
+                src="/lina-hero.webp"
                 alt={h.photoAlt}
-                width="720"
-                height="960"
-                fetchPriority="high"
+                width="768"
+                height="768"
+                fetchpriority="high"
                 decoding="async"
-                className="size-full object-cover object-[50%_30%]"
+                className="h-full w-full object-cover object-[50%_10%] transition-transform duration-700 ease-out group-hover:scale-[1.025]"
               />
             </div>
-            <OrbitBadge text={h.orbit} />
           </div>
         </div>
       </div>

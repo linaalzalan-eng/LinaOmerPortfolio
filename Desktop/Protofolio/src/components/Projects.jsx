@@ -6,60 +6,68 @@ import Button from './ui/Button'
 import Reveal from './ui/Reveal'
 import { Section, SectionHeading } from './ui/Section'
 
-function ProjectCard({ project, index, description, t, wide }) {
-  const num = String(index + 1).padStart(2, '0')
+function ProjectCard({ project, index, description, imageAlt, t }) {
   return (
     <Reveal
       as="article"
-      delay={(index % 2) * 90}
-      className={`group relative flex flex-col overflow-hidden rounded-[1.75rem] border border-line bg-surface p-6 transition-[border-color,box-shadow,translate] duration-500 hover:-translate-y-1 hover:border-primary/40 hover:shadow-[0_24px_48px_-28px_rgb(0_0_0/0.35)] sm:p-8 ${
-        wide ? 'md:col-span-2' : ''
-      }`}
+      delay={(index % 3) * 70}
+      className="group flex h-full flex-col overflow-hidden rounded-3xl border border-line bg-surface transition-[border-color,box-shadow,translate] duration-300 hover:-translate-y-1 hover:border-primary/35 hover:shadow-[0_18px_40px_-28px_rgb(0_0_0/0.3)]"
     >
-      <span
-        aria-hidden="true"
-        className="pointer-events-none absolute -top-4 end-4 font-display text-[7rem] leading-none text-surface-2 transition-colors duration-500 select-none group-hover:text-primary-soft sm:text-[9rem]"
-        dir="ltr"
-      >
-        {num}
-      </span>
-
-      <div className="relative flex items-center gap-3 text-xs font-medium text-muted">
-        <span className="font-display text-base text-primary" dir="ltr">
-          {num}
-        </span>
-        <span className="h-px w-6 bg-line" aria-hidden="true" />
-        <span className="rounded-full bg-accent-soft px-2.5 py-1 text-accent">{t.kinds[project.kind]}</span>
+      <div className="h-[180px] overflow-hidden bg-surface-2">
+        <img
+          src={project.image}
+          alt={imageAlt}
+          loading="lazy"
+          decoding="async"
+          className="size-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]"
+        />
       </div>
 
-      <h3 className="relative mt-8 font-display text-[1.9rem] leading-tight text-balance rtl:font-sans rtl:text-2xl">
-        <bdi>{project.title}</bdi>
-      </h3>
+      <div className="flex flex-1 flex-col p-5">
+        <p className="text-xs font-medium text-accent ltr:tracking-[0.12em] ltr:uppercase">{t.kinds[project.kind]}</p>
+        <h3 className="font-display text-xl leading-tight text-balance rtl:font-sans">
+          <bdi>{project.title}</bdi>
+        </h3>
 
-      <p className={`relative mt-4 leading-relaxed text-muted rtl:leading-loose ${wide ? 'max-w-3xl' : ''}`}>{description}</p>
+        <p className="mt-2 line-clamp-3 text-sm leading-relaxed text-muted rtl:leading-7">
+          {description}
+        </p>
 
-      <ul className="relative mt-6 flex flex-wrap gap-2">
-        {project.tags.map((tag) => (
-          <li key={tag} className="rounded-full border border-line px-3 py-1 text-xs text-muted">
-            {tag}
-          </li>
-        ))}
-      </ul>
+        <ul className="mt-3 flex flex-wrap gap-1.5">
+          {project.tags.map((tag) => (
+            <li key={tag} className="rounded-full border border-line/80 px-2 py-0.5 text-[11px] leading-4 text-muted">
+              {tag}
+            </li>
+          ))}
+        </ul>
 
-      <div className="relative mt-auto flex flex-wrap gap-3 pt-8">
-        <Button href={project.github} external variant="outline" className="!min-h-11 !px-5">
-          <BrandIcon name="github" className="size-4" />
-          {t.source}
-          <span className="sr-only">— {project.title}</span>
-          <ArrowUpRight className="size-4 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 rtl:-scale-x-100 rtl:group-hover:-translate-x-0.5" />
-        </Button>
-        {project.demo && (
-          <Button href={project.demo} external className="!min-h-11 !px-5">
-            {t.demo}
-            <span className="sr-only">— {project.title}</span>
-            <ArrowUpRight className="size-4 rtl:-scale-x-100" />
-          </Button>
-        )}
+        <div className="mt-auto flex flex-wrap items-center gap-x-1.5 gap-y-0.5 border-t border-line/70 pt-2.5">
+          {project.github && (
+            <Button
+              href={project.github}
+              external
+              variant="ghost"
+              className="!min-h-8 !px-1.5 !text-xs text-muted hover:text-primary"
+            >
+              <BrandIcon name="github" className="size-4" />
+              {t.source}
+              <span className="sr-only">— {project.title}</span>
+              <ArrowUpRight className="size-4 transition-transform duration-300 ease-out-soft group-hover:-translate-y-0.5 group-hover:translate-x-0.5 rtl:-scale-x-100 rtl:group-hover:-translate-x-0.5" />
+            </Button>
+          )}
+          {project.demo && (
+            <Button
+              href={project.demo}
+              external
+              variant="ghost"
+              className="!min-h-8 !px-1.5 !text-xs text-primary hover:text-primary-hover"
+            >
+              {t.demo}
+              <span className="sr-only">— {project.title}</span>
+              <ArrowUpRight className="size-4 transition-transform duration-300 ease-out-soft group-hover:-translate-y-0.5 group-hover:translate-x-0.5 rtl:-scale-x-100 rtl:group-hover:-translate-x-0.5" />
+            </Button>
+          )}
+        </div>
       </div>
     </Reveal>
   )
@@ -68,20 +76,19 @@ function ProjectCard({ project, index, description, t, wide }) {
 export default function Projects() {
   const { t } = useLanguage()
   const p = t.projects
-  const oddCount = PROJECTS.length % 2 === 1
 
   return (
-    <Section id="work">
+    <Section id="work" wide>
       <SectionHeading index="03" eyebrow={p.eyebrow} title={p.title} />
-      <div className="grid gap-5 md:grid-cols-2">
+      <div className="grid items-stretch gap-5 sm:grid-cols-2 xl:grid-cols-3">
         {PROJECTS.map((project, i) => (
           <ProjectCard
             key={project.id}
             project={project}
             index={i}
             description={p.items[project.id]}
+            imageAlt={p.imageAlts[project.id]}
             t={p}
-            wide={oddCount && i === PROJECTS.length - 1}
           />
         ))}
       </div>
